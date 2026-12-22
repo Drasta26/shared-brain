@@ -1,0 +1,54 @@
+{
+  "manifest_version": "0.3",
+  "name": "shared-brain",
+  "display_name": "Shared Brain",
+  "version": "0.2.2",
+  "description": "Let other AI models review your AI's work. Just ask in plain words.",
+  "long_description": "Say \"have Gemini review this and Mistral check it\". Your main AI does the work and makes the final decision. Other models only give opinions: they get no tools and no access to your files.\n\nYou need at least one API key below. One OpenRouter key covers all the models; add a little credit to that account first. Work is sent to the companies whose models review it. A window on your computer asks for your OK before anything is sent.",
+  "author": { "name": "Shared Brain contributors" },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server.mjs"],
+      "env": {
+        "OPENROUTER_API_KEY": "${user_config.openrouter}",
+        "GEMINI_API_KEY": "${user_config.gemini}",
+        "MISTRAL_API_KEY": "${user_config.mistral}",
+        "DEEPSEEK_API_KEY": "${user_config.deepseek}",
+        "MOONSHOT_API_KEY": "${user_config.kimi}",
+        "OPENAI_API_KEY": "${user_config.chatgpt}",
+        "ANTHROPIC_API_KEY": "${user_config.claude}",
+        "SHARED_BRAIN_FOLDER": "${user_config.folder}",
+        "SHARED_BRAIN_DAILY_LIMIT": "${user_config.daily_limit}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "save_work", "description": "Save a new version of a piece of work" },
+    { "name": "ask_for_review", "description": "Send saved work to other AI models for feedback" },
+    { "name": "get_feedback", "description": "Read the feedback" },
+    { "name": "defend", "description": "Challenge a reviewer and get their reply" },
+    { "name": "record_decision", "description": "Save the final decision" },
+    { "name": "delete_work", "description": "Delete a piece of work and its feedback" },
+    { "name": "show_team", "description": "Show reviewers, roles and limits" },
+    { "name": "change_team", "description": "Change who reviews and in which role" },
+    { "name": "save_role", "description": "Make a role of your own" },
+    { "name": "set_mode", "description": "Choose when reviews start" },
+    { "name": "list_models", "description": "List a company's current model names" }
+  ],
+  "user_config": {
+    "openrouter": { "type": "string", "title": "OpenRouter key (easiest: one key for all models)", "description": "From openrouter.ai/keys", "sensitive": true, "required": false },
+    "gemini": { "type": "string", "title": "Gemini key", "description": "From aistudio.google.com", "sensitive": true, "required": false },
+    "mistral": { "type": "string", "title": "Mistral key", "description": "From console.mistral.ai", "sensitive": true, "required": false },
+    "deepseek": { "type": "string", "title": "DeepSeek key", "description": "From platform.deepseek.com", "sensitive": true, "required": false },
+    "kimi": { "type": "string", "title": "Kimi key", "description": "From platform.kimi.ai", "sensitive": true, "required": false },
+    "chatgpt": { "type": "string", "title": "ChatGPT (OpenAI) key", "description": "From platform.openai.com", "sensitive": true, "required": false },
+    "claude": { "type": "string", "title": "Claude (Anthropic) key", "description": "Only if you want Claude as a reviewer. From platform.claude.com", "sensitive": true, "required": false },
+    "folder": { "type": "directory", "title": "Shared folder", "description": "Where work and feedback are saved", "required": false, "default": "${HOME}/Shared Brain" },
+    "daily_limit": { "type": "number", "title": "Most questions to other models per day", "description": "Keeps costs under control. The highest allowed is 200.", "required": false, "default": 60, "min": 1, "max": 200 }
+  },
+  "compatibility": { "platforms": ["darwin", "linux"], "runtimes": { "node": ">=20.0.0" } }
+}
